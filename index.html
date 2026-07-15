@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>NHC Tridentate CSD Explorer</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="https://unpkg.com/@rdkit/rdkit/dist/RDKit_minimal.js"></script>
+  </head>
+  <body>
+    <header>
+      <p class="eyebrow">Cambridge Structural Database</p>
+      <h1>NHC Tridentate Explorer</h1>
+      <p class="subtitle">Explore 632 CSD hits. Select a refcode to inspect the ligand and its structural record.</p>
+    </header>
+
+    <main>
+      <section class="controls" aria-label="Dataset filters">
+        <label class="search-label">Search
+          <input id="search" type="search" placeholder="Refcode, ligand name, SMILES…" autocomplete="off" />
+        </label>
+        <label>Metal <select id="metal-filter"><option value="">All metals</option></select></label>
+        <label>NHC subtype <select id="subtype-filter"><option value="">All subtypes</option></select></label>
+        <button id="clear-filters" type="button">Clear filters</button>
+        <p id="result-count" class="result-count" aria-live="polite"></p>
+      </section>
+
+      <section class="content-grid">
+        <section class="table-panel" aria-label="CSD hit records">
+          <div class="table-wrap">
+            <table>
+              <thead><tr>
+                <th aria-sort="ascending"><button class="sort-button" type="button" data-sort="refcode">Refcode <span>↑</span></button></th>
+                <th aria-sort="none"><button class="sort-button" type="button" data-sort="metal_center">Metal <span></span></button></th>
+                <th aria-sort="none"><button class="sort-button" type="button" data-sort="nhc_subtypes">NHC subtype <span></span></button></th>
+                <th aria-sort="none"><button class="sort-button" type="button" data-sort="coordinating_atom_set">Atom set <span></span></button></th>
+                <th aria-sort="none"><button class="sort-button" type="button" data-sort="carbene_count">Carbenes <span></span></button></th>
+                <th aria-sort="none"><button class="sort-button" type="button" data-sort="ligand_formula">Ligand formula <span></span></button></th>
+              </tr></thead>
+              <tbody id="results"></tbody>
+            </table>
+          </div>
+          <div class="pagination">
+            <button id="previous" type="button">← Previous</button>
+            <span id="page-label"></span>
+            <button id="next" type="button">Next →</button>
+          </div>
+        </section>
+
+        <aside class="detail-panel" aria-live="polite">
+          <div id="empty-detail" class="empty-detail">Choose a refcode to view its ligand structure and full record.</div>
+          <div id="detail" hidden>
+            <div class="detail-heading">
+              <div><p class="eyebrow">Selected CSD entry</p><h2 id="detail-refcode"></h2></div>
+              <a id="csd-link" class="csd-link" target="_blank" rel="noopener">Open in CSD ↗</a>
+            </div>
+            <dl id="detail-fields" class="detail-fields"></dl>
+            <div class="smiles-block"><span>Ligand SMILES</span><code id="detail-smiles"></code></div>
+            <div class="structure-card">
+              <div id="structure-render" role="img" aria-label="2D ligand structure"></div>
+              <p id="structure-status" class="structure-status"></p>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
